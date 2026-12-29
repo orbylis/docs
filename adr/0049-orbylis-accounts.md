@@ -1,22 +1,22 @@
-# ADR 0049: Oculus Desktop accounts in Online Accounts, with a token of its own for every app
+# ADR 0049: Orbylis Desktop accounts in Online Accounts, with a token of its own for every app
 
 ## Status
 Accepted. Tried against the real authorization server in a VM on 2026-12-26.
 
 ## Context
-People should sign in to their Oculus Desktop account once. Apps then ask GNOME Online Accounts' D-Bus API for a token.
+People should sign in to their Orbylis Desktop account once. Apps then ask GNOME Online Accounts' D-Bus API for a token.
 Online Accounts hands every caller the same stored token, so any app that may talk to it gets everything the account can do.
 
 ## Decision
-- **Our own repository, `oculus-online-accounts`**, from GNOME 3.58.1, replaces Fedora's `gnome-online-accounts` (it provides and
+- **Our own repository, `orbylis-online-accounts`**, from GNOME 3.58.1, replaces Fedora's `gnome-online-accounts` (it provides and
   obsoletes it). Providers cannot be added from outside the library. New code is Vala; a C file we have to change is
   ported to Vala first, as `goaprovider.c` was. The rest is to be ported later.
-- **The `oculus` provider** signs in with OAuth 2.0 (PKCE, a public client) in an embedded web view, and binds its refresh
+- **The `orbylis` provider** signs in with OAuth 2.0 (PKCE, a public client) in an embedded web view, and binds its refresh
   token to a key of its own with DPoP.
 - **An app never gets that token.** `GetAccessToken` exchanges it for one for the caller (RFC 8693).
 - **The system says who the caller is**, never the caller: a sandboxed app by the `.flatpak-info` of its D-Bus
   connection's process; a program of the immutable image by its desktop file in `/usr/share/applications` and that file's
-  `X-Oculus-ClientId`. Anything else is refused.
+  `X-Orbylis-ClientId`. Anything else is refused.
 - **Approval is the server's.** When it asks for the person's consent, Online Accounts shows its page in a window and the
   call waits.
 

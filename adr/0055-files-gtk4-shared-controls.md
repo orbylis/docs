@@ -4,7 +4,7 @@
 Accepted (2026-12-27).
 
 ## Context
-`oculus-files` was the last of our apps on GTK 3, with libhandy and Granite 6. Web, Files, Strata and Archives each had
+`orbylis-files` was the last of our apps on GTK 3, with libhandy and Granite 6. Web, Files, Strata and Archives each had
 their own location bar, and Strata and Archives their own copies of Files' views. Files is GPL-3.0; Marble is LGPL.
 
 ## Decision

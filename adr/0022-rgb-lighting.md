@@ -3,8 +3,8 @@
 - Status: Proposed
 
 ## Decision
-RGB lighting is built in. OpenRGB 1.1 drives the hardware (our `openrgb` package), run by `oculus-openrgb.service` as
-an unprivileged user on a private Unix socket. `oculus-lightingd` (`com.oculusdesktop.Lighting1`), its only client,
+RGB lighting is built in. OpenRGB 1.1 drives the hardware (our `openrgb` package), run by `orbylis-openrgb.service` as
+an unprivileged user on a private Unix socket. `orbylis-lightingd` (`org.orbylis.Lighting1`), its only client,
 remembers what each device shows and renders our effects. The front ends are a System Settings page and the Lighting
 app, a Flatpak whose only permission beyond a window is talking to that service.
 
@@ -30,9 +30,9 @@ app, a Flatpak whose only permission beyond a window is talking to that service.
 - OpenRGB detection runs on every machine. OpenRGB warns that some hardware has been damaged by it in the past.
 - Laptops whose lights are only reachable through firmware (for example the Acer Nitro ANV16-41) are not supported
   until the kernel has a driver.
-- The app and the image update separately, so `com.oculusdesktop.Lighting1` only gains members.
+- The app and the image update separately, so `org.orbylis.Lighting1` only gains members.
 - Settings belong to the computer, not to a user, and effects also run at the login screen.
 
 ## The app is not preinstalled
 
-The Lighting app is not in the default app set. The System Settings page installs it from the Oculus remote with one click.
+The Lighting app is not in the default app set. The System Settings page installs it from the Orbylis remote with one click.

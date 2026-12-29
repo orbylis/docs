@@ -3,7 +3,7 @@
 - Status: Accepted (amends ADR 0002, which left RPM signing as future work)
 
 ## Context
-Every Oculus component (gala, the greeter, wingpanel, the keyring, the polkit agent, the afterimage helper and the rest)
+Every Orbylis component (gala, the greeter, wingpanel, the keyring, the polkit agent, the afterimage helper and the rest)
 reaches the OS image as an RPM from the `pantheon-repo` OCI image on GHCR, mounted at build time with `gpgcheck=0`. The
 finished image is signed (ADR 0026), but nothing checked what went into it: a tampered `pantheon-repo` would have been
 signed as the OS.
@@ -13,10 +13,10 @@ signed as the OS.
   (`packages/scripts/sign-repo.sh`). The signing happens on the copy that is published, so RPMs carried over from earlier
   builds are signed too, and the build cache stays unsigned.
 - The private key is kept like the app and service keys: the whole key, a revocation certificate and the passphrase in
-  `OneDrive/Oculus/rpm-signing-key/`, and only the signing subkey and passphrase in CI (`RPM_SIGNING_KEY`,
-  `RPM_SIGNING_PASSPHRASE` of `oculus-desktop/packages`).
-- The public key is committed in `packages/signing/`, in `os-image` (`rootfs/usr/share/oculus/keys/oculus-packages.gpg`)
-  and shipped by `oculus-release` (`/etc/pki/rpm-gpg/RPM-GPG-KEY-oculus-desktop`).
+  `OneDrive/Orbylis/rpm-signing-key/`, and only the signing subkey and passphrase in CI (`RPM_SIGNING_KEY`,
+  `RPM_SIGNING_PASSPHRASE` of `orbylis/packages`).
+- The public key is committed in `packages/signing/`, in `os-image` (`rootfs/usr/share/orbylis/keys/orbylis-packages.gpg`)
+  and shipped by `orbylis-release` (`/etc/pki/rpm-gpg/RPM-GPG-KEY-orbylis-desktop`).
 - The image build reads the key from its own checkout, never from the repo it verifies, and installs with `gpgcheck=1`
   and `repo_gpgcheck=1` (`os-image/ci/write-pantheon-repo.sh`). `PANTHEON_REPO_GPGCHECK=0` exists for local tests with an
   unsigned repo and is never set by CI.

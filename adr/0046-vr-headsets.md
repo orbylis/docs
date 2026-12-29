@@ -14,11 +14,11 @@ experimental, and Flatpak Steam cannot give SteamVR's compositor the `CAP_SYS_NI
 Steam's VR games through xrizer and OpenComposite without SteamVR. SteamVR with Steam Link stays possible and
 experimental; no privileges are added for it.
 
-- **The app** (`io.github.wivrn.wivrn` in the Oculus remote) is Flathub's recipe rebuilt on the Oculus runtime, server
+- **The app** (`io.github.wivrn.wivrn` in the Orbylis remote) is Flathub's recipe rebuilt on the Orbylis runtime, server
   only, without x264 and without permission to run programs on the computer. It adds the headset's battery to the D-Bus
   interface. It is not preinstalled, like Steam (ADR 0013).
 - **Steam** reads WiVRn's runtime socket, its OpenXR and OpenVR files and its app folder. The server in turn reads only SteamVR, its lighthouse settings and the room setup from Flatpak Steam's folder, never the account's sign-in.
-- **Settings > VR Headset** (`oculus-settings-vr`) is the server's interface: install, on and off, pairing, the paired
+- **Settings > VR Headset** (`orbylis-settings-vr`) is the server's interface: install, on and off, pairing, the paired
   headsets, the connected one, and the switches below. The server runs as a user unit on the games' GPU.
 - **USB cable:** a udev rule names the headset's network interface and a NetworkManager profile brings it up, never as
   the default route. No developer mode or adb.
@@ -35,7 +35,7 @@ who may type and point; it does not limit what an approved virtual keyboard type
 
 `--device=all` would be the only stock way to give WiVRn the dongles' hidraw nodes, and it also gives everything else.
 Our patched Flatpak adds `--hidraw=CLASS`: the app gets the `/dev/hidraw*` nodes that a udev rule of the OS marks
-`OCULUS_HIDRAW=CLASS`, looked up when it starts. `vr` lists the hardware of `steam-devices`' SteamVR rules, without the
+`ORBYLIS_HIDRAW=CLASS`, looked up when it starts. `vr` lists the hardware of `steam-devices`' SteamVR rules, without the
 Steam Controller's receiver. `flatpak override --nohidraw=vr` takes it away. Because a running sandbox gets no new
 nodes, plugging a dongle in restarts the server, after a connected headset has left.
 

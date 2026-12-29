@@ -11,10 +11,10 @@ It has to look like one session. The greeter's panel and wallpaper stay, the doc
 follow. The solution has to work on nvidia-open (`nvidia-drm modeset=1 fbdev=1`), i915, amdgpu and virtio.
 
 ## Decision
-`oculus-afterimage` (Vala, RPM, socket-activated root service) holds the greeter's last frame on the display through DRM:
+`orbylis-afterimage` (Vala, RPM, socket-activated root service) holds the greeter's last frame on the display through DRM:
 
-1. The greeter fades its widgets and calls `com.oculusdesktop.gala.Afterimage.Prepare`. Gala unblurs the wallpaper,
-   hides the greeter's window group, writes `/run/oculus-afterimage/frame-<x>x<y>.png` per monitor and sends `hold`
+1. The greeter fades its widgets and calls `org.orbylis.gala.Afterimage.Prepare`. Gala unblurs the wallpaper,
+   hides the greeter's window group, writes `/run/orbylis-afterimage/frame-<x>x<y>.png` per monitor and sends `hold`
    to the helper.
 2. While gala still owns the display, the helper opens every DRM device with an active CRTC and makes a dumb buffer
    holding the frame for each CRTC, in its current mode. It keeps the devices open. That stops the kernel from

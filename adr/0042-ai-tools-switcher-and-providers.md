@@ -29,7 +29,7 @@ also want to pick the model, on this computer, on a paired computer or from a pr
   provider), with GPU, NPU, Small and Cloud tags. The service owns each app's chosen model, its cloud policy (Ask each
   time or Never) and what the person agreed to, so Flatpak apps and AI Settings see the same policy. Anything outside this
   computer needs a first-use sheet that says what leaves it.
-- **Cloud providers** (Anthropic, OpenAI, Google Gemini, xAI) are adapters in `oculus-models`, translated to the
+- **Cloud providers** (Anthropic, OpenAI, Google Gemini, xAI) are adapters in `orbylis-models`, translated to the
   OpenAI-shaped API apps already use. Keys are kept in the keyring, read only by the service, never by apps, never logged
   or put in error text. A request flagged private (private browser windows, encrypted mail) is refused for any provider;
   a child account has providers off until a parent allows the `cloud` feature. Account sign-in is built only where the

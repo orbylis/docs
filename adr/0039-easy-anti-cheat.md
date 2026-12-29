@@ -16,7 +16,7 @@ permission from a sandbox that shares the network. The service updates itself af
   reviewed like a third party's (`reviewed_services`).
 - **Epic's installer is extra data**, downloaded to the computer, never stored by us. Its sha256 is in the signed policy, and the helper refuses any other file.
 - **App services grew three generic grants** instead of an image command made for EAC: `Sysext=`, `Owns=` and `{app.extra}` (ADR 0031 amendment).
-- **The kernel arguments are the user's choice.** `oculus-game-protection` sets them with `bootc loader-entries set-options-for-source` under its own source
+- **The kernel arguments are the user's choice.** `orbylis-game-protection` sets them with `bootc loader-entries set-options-for-source` under its own source
   name, so turning them off removes exactly these. The Epic wrapper asks the settings daemon (`GameProtection` on the app bridge, listed launchers only)
   when they are missing, and the daemon shows the question on the host. A switch in System Settings > Security & Privacy > Game Protection turns them off, and shows
   whether Secure Boot, a TPM and IOMMU are present, since we can't turn those on.
@@ -34,6 +34,6 @@ permission from a sandbox that shares the network. The service updates itself af
 - **Each person is let in when they start the launcher.** The wrapper asks the settings daemon (`RunLaunchAction` on the app bridge, listed launchers only), which asks
   the app services to run the app's `OnLaunch=` action for that person. The app services accept this only from the settings daemon's own program, only for `Auth=yes` policies that
   are not kept, and the action only adds the caller's own user number. A person added after the install is therefore admitted at their first launch.
-- Tested in an enforcing VM (`oculus-app-services/tests/vm/eac.sh`, Epic's real setup program): install on approval, merged system extension, socket
+- Tested in an enforcing VM (`orbylis-app-services/tests/vm/eac.sh`, Epic's real setup program): install on approval, merged system extension, socket
   active, a player admitted, a game-style connection starting the service, a second install, and uninstall. Not tested: a real Fortnite launch, EAC's full check
   on real hardware with TPM 2.0, the sandbox of Epic's Flatpak reaching the socket from umu.

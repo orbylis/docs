@@ -18,7 +18,7 @@ slightly stained with the accent colour. Content stays opaque, except in a flat 
 solid, its windows, buttons and fields square, the focused window has a 2px accent border, and the eleven accents are
 retuned to its palette. It is not Watson with a layer over it: it brings its own surface colours.
 
-**One setting.** `theme` (`watson`, `stained-glass` or `tokyo`) in `io.elementary.settings-daemon.interface`. Sandboxed apps read
+**One setting.** `theme` (`watson`, `stained-glass` or `tokyo`) in `org.orbylis.settings-daemon.interface`. Sandboxed apps read
 it through the settings portal. It is chosen in Settings and in the welcome setup, with a switch above the style previews,
 and the choice is hidden when the daemon has no such key. Tokyo is offered only when the key accepts it.
 
@@ -26,7 +26,7 @@ and the choice is hidden when the daemon has no such key. Tokyo is offered only 
 a theme sets them, replacing whatever was there; nothing is saved to restore. Signing in is not a choice, so a picture
 chosen afterwards stays. Watson is the British countryside and its pair is the system default, Stained Glass is an
 Appalachian forest, and Tokyo is a drawn city. All six carry the official horizontal wordmark at the bottom right. The
-four photographs are CC BY 2.0 or public domain, credited in `oculus-wallpapers`, where `tools/compose.py` makes the
+four photographs are CC BY 2.0 or public domain, credited in `orbylis-wallpapers`, where `tools/compose.py` makes the
 files from the sources.
 
 **Tokyo's shape reaches the shell through CSS variables.** The stylesheet sets `--window-radius`, `--control-radius`,
@@ -89,7 +89,7 @@ from the colour values, without the header gradient; dimmed text and the 60% col
 
 **Coloured header bars ask the compositor.** Whether white or black text reads better on one depends on what is behind the
 window, which the app cannot see. `Marble.Brand` draws the bar and asks Gala through a new Wayland protocol,
-`oculus_contrast_v1`, whose answer is only "light text" or "dark text". Gala answers for the app's own window. Every Flatpak may bind it: Mutter has it on the
+`orbylis_contrast_v1`, whose answer is only "light text" or "dark text". Gala answers for the app's own window. Every Flatpak may bind it: Mutter has it on the
 list of globals sandboxed apps see, so no app is named anywhere. What an app can learn is limited instead. Gala reads
 only the top of an ordinary window or dialog, across its whole width, at most four times a second, and never a pop-up,
 whose place the app chooses. An app can still work out roughly how bright that strip of screen is.
@@ -114,7 +114,7 @@ top panel is solid under Tokyo and as before under the other two.
   back to Adwaita. No theme extensions are published for either.
 - **Release order.** The stylesheet, Granite 9 and the runtimes first, then the settings daemon, and the picker last: until
   the picker ships, nothing turns Stained Glass on. For coloured header bars: Gala, then Marble (which now builds with
-  `gtk4-wayland`, `wayland-client` and `wayland-scanner`), then `oculus-craft`, then the office apps. The dock and
+  `gtk4-wayland`, `wayland-client` and `wayland-scanner`), then `orbylis-craft`, then the office apps. The dock and
   notifications fall back to their old colours and can ship at any time.
 - An app can learn roughly how bright the screen is behind its own header bar.
 - A new app with a header or sidebar stays opaque until it adds the class. A new flat app gets glass by using Marble's
@@ -127,9 +127,9 @@ top panel is solid under Tokyo and as before under the other two.
 
 ## Adding a theme
 1. Give it a day and a night wallpaper, and name them in the daemon's `ThemeWallpaper`.
-2. Add a value to the `theme` enum in `oculus-settings-daemon`, and give its GTK theme name a suffix in
+2. Add a value to the `theme` enum in `orbylis-settings-daemon`, and give its GTK theme name a suffix in
    `AccentColorManager`.
-3. In `oculus-stylesheet`, build a variant per accent under that name: a partial laid over Watson, as `_glass.scss` is.
+3. In `orbylis-stylesheet`, build a variant per accent under that name: a partial laid over Watson, as `_glass.scss` is.
 4. In Granite 9, add a stylesheet and have `StyleManager` load it for the value.
 5. In the plugin host's `Theme.vala`, write what the kit needs, and teach the kit if it is something new.
 6. Add it to the switch in Settings and in the welcome setup, with preview styles.

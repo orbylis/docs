@@ -8,10 +8,10 @@ openbnet (GloriousEggroll) is a native Battle.net launcher, GPL-3.0-or-later, wi
 Nexus and Steam can each run GE-Proton; Lutris and openbnet also run umu. A copy per app wastes gigabytes and drifts.
 
 ## Decision
-- `com.oculusdesktop.Gaming.Proton-GE` and `com.oculusdesktop.Gaming.Umu` are extensions of `com.oculusdesktop.Platform`.
+- `org.orbylis.Gaming.Proton-GE` and `org.orbylis.Gaming.Umu` are extensions of `org.orbylis.Platform`.
   Apps mount them and find them under `/app`. GE-Proton replaces the Steam-only add-on of ADR 0014.
 - umu starts games in Steam's container, where the app's files are at `/run/parent/app`. Lutris and openbnet therefore hand
-  it a small tool folder in their own data (made at start by the extension's `oculus-tool`) whose `proton` runs the
+  it a small tool folder in their own data (made at start by the extension's `orbylis-tool`) whose `proton` runs the
   extension's from whichever path exists.
 - GE-Proton installs with openbnet and Lutris; it stays optional for Steam. Each app keeps its own Steam Linux
   Runtime and prefixes: no writable folder is shared.

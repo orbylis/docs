@@ -3,7 +3,7 @@
 - Status: Accepted
 
 ## Context
-Oculus Desktop should make game controllers work without setup, in Steam (Flatpak or native) and in other SDL/evdev games, with the Nintendo Switch Pro Controller as the first-class case. Steam is not preinstalled; if a user installs it, controllers must just work.
+Orbylis Desktop should make game controllers work without setup, in Steam (Flatpak or native) and in other SDL/evdev games, with the Nintendo Switch Pro Controller as the first-class case. Steam is not preinstalled; if a user installs it, controllers must just work.
 
 Baseline checked on the host (2026-12-06, kernel 7.3.7-300.fc45, bluez 5.88, steam-devices 1.0.0.101, SDL3 3.4.22, libmanette 0.2.13):
 
@@ -17,7 +17,7 @@ Baseline checked on the host (2026-12-06, kernel 7.3.7-300.fc45, bluez 5.88, ste
 - **Rely on the kernel drivers and `steam-devices`** for the Pro Controller and other mainstream pads. No new udev rules or Bluetooth drop-in until a real failure shows they are needed.
 - **Do not preinstall Steam.** Controller access must work after the user installs it.
 - **Defer `joycond`.** Its rules (`72-joycond.rules`, `89-joycond.rules`) tag Nintendo event nodes `MODE=0600`, strip `uaccess` and ACLs from the Pro Controller's hidraw nodes, and expose a virtual pad instead, whether or not the service runs. That takes the Pro Controller away from Steam Input (gyro, rumble, native mapping). Joy-Con pairing is the only benefit, and we have no Joy-Con hardware. If it is added later, it must ship with the Pro Controller (2009) lines removed from its rules, and be verified against Steam.
-- **UI** (shipped in 27.0): a Game Controllers panel in Settings (`oculus-settings-gamepad`, Hardware category) with a live diagram, battery and rumble test; pairing hints and a link to it in Bluetooth settings; connect and low-battery notifications and an idle inhibitor while a controller is in use, both in `oculus-settings-daemon`.
+- **UI** (shipped in 27.0): a Game Controllers panel in Settings (`orbylis-settings-gamepad`, Hardware category) with a live diagram, battery and rumble test; pairing hints and a link to it in Bluetooth settings; connect and low-battery notifications and an idle inhibitor while a controller is in use, both in `orbylis-settings-daemon`.
 
 ## Consequences
 - Only the Switch Pro Controller over Bluetooth is verified on hardware. Joy-Con, DualSense, DualShock 4, Xbox and 8BitDo rely on upstream drivers and `steam-devices`, and are marked unverified until someone with the hardware tests them.
@@ -28,8 +28,8 @@ Baseline checked on the host (2026-12-06, kernel 7.3.7-300.fc45, bluez 5.88, ste
 
 - The image installs Universal Blue's prebuilt `xone`, `xpadneo`, `openrazer` and `v4l2loopback` modules for the same kernel as NVIDIA's (ADR 0014, `os-image/drivers/install.sh`). `wl` is left out because its package disables the built-in Broadcom drivers.
 - Narrower than upstream's packaging: `mt76x2u` stays enabled (only the Xbox adapter's IDs are moved to `xone`), OpenRazer drives keyboards and mice only (headsets and accessories stay with OpenRGB), and `xpadneo`'s rules act only when its module has loaded.
-- The adapter's firmware is Microsoft's and is not in the image: Game Controllers settings offers to download it, under Microsoft's terms, to `/var/lib/oculus/firmware`.
+- The adapter's firmware is Microsoft's and is not in the image: Game Controllers settings offers to download it, under Microsoft's terms, to `/var/lib/orbylis/firmware`.
 - Secure Boot approval is asked for only when such hardware is present; the virtual camera has its own notice in Sharing.
 - `xone` stopped active upstream maintenance in July 2026. If it stops building for a new kernel, drop it rather than hold the kernel back.
-- The virtual camera is loaded by `oculus-virtual-camera.service`, not `modules-load.d`: without the Secure Boot approval the latter leaves `systemd-modules-load` failed.
+- The virtual camera is loaded by `orbylis-virtual-camera.service`, not `modules-load.d`: without the Secure Boot approval the latter leaves `systemd-modules-load` failed.
 - Checked in a Secure Boot VM: no prompt without matching hardware, the modules are refused before approval and load after it, and the virtual camera carried a test feed. Unverified on hardware: Xbox pads and adapter, Razer keyboards and mice.

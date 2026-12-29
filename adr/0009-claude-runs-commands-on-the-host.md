@@ -15,16 +15,16 @@ Findings from the shipped app (Claude Desktop 18.35, Claude Code CLI 2.1.337):
 - The Electron process also runs `git` from `PATH`.
 
 ## Decision
-- Ship the app from the Oculus Flatpak remote, built on `com.oculusdesktop.Platform` (not the Freedesktop SDK and Electron
+- Ship the app from the Orbylis Flatpak remote, built on `org.orbylis.Platform` (not the Freedesktop SDK and Electron
   BaseApp), downstream of FlatPark's manifest with an overlay and one launcher patch. The proprietary app stays Flatpak extra data
   (downloaded on the user's machine); the remote stores no Anthropic code.
 - **Run the shell, terminal and `git` on the host by default.** The launcher exports `SHELL` and `CLAUDE_CODE_SHELL` as a wrapper
-  named `oculus-host-bash` (or `-zsh`, matching the login shell) that starts the host's shell with `flatpak-spawn --host`, in the same
+  named `orbylis-host-bash` (or `-zsh`, matching the login shell) that starts the host's shell with `flatpak-spawn --host`, in the same
   directory, with the app's environment minus sandbox-only variables. `git` is a shim to the host's. This needs
   `--talk-name=org.freedesktop.Flatpak`, so **the sandbox is not a security boundary for this app**; it is a packaging and update mechanism.
 - Cowork's three opt-in overrides (`--device=all`, `--filesystem=host-os:ro`, the portal permission) are granted in the manifest, and
   the OS image ships QEMU, UEFI firmware, virtiofsd and loads `vhost_vsock`.
-- Opt-outs stay: revoking the portal permission, or `OCULUS_CLAUDE_SANDBOXED=1`, makes the app use its own sandboxed shell.
+- Opt-outs stay: revoking the portal permission, or `ORBYLIS_CLAUDE_SANDBOXED=1`, makes the app use its own sandboxed shell.
 
 ## Consequences
 - Anything the app (or a compromised update of it) runs has the user's full access; the permission list and the README say so.

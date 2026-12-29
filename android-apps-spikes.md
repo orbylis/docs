@@ -46,7 +46,7 @@ own camera provider overlaid in the container (Android sources to build and keep
 - `lxc-attach` changes the owner and mode of a file passed as stdin: root works on its own copy of a user's APK.
 - D-Bus on SELinux can't pass a directory descriptor from a home: the setup service takes a path and opens it as the user.
 
-## Built so far (`oculus-android/`)
+## Built so far (`orbylis-android/`)
 
 Tried as installed packages in an enforcing VM: install rules, updates, blocking, shared folders, removal cleanup, and
 Android booting before and after NVIDIA mode. Not tried: GApps and Google Play, the web filter as packaged, anything on

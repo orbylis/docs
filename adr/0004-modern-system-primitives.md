@@ -8,7 +8,7 @@
 | `kmscon` | Modern DRM/KMS console with proper Unicode and font rendering, replacing the legacy kernel VT. |
 | `ntsync` | Kernel NT synchronization primitives that improve Wine/Proton performance. Loaded via `modules-load.d`. |
 | `systemd-homed` | Self-contained accounts that fit an immutable root. Homes are subvolumes on an encrypted disk and LUKS images otherwise (ADR 0028). Initial Setup falls back to unencrypted storage only after explicit user confirmation. |
-| `oo7` | Rust Secret Service implementation for the keyring. On machines with a TPM, `oculus-keyring` encrypts the `login` keyring with a random key sealed to it; otherwise the login password encrypts it. |
+| `oo7` | Rust Secret Service implementation for the keyring. On machines with a TPM, `orbylis-keyring` encrypts the `login` keyring with a random key sealed to it; otherwise the login password encrypts it. |
 | `malcontent` | Parental controls and app filtering integrated with GNOME/Flatpak. |
 | `stratis` | Pool-based storage management with snapshots and thin provisioning. |
 | `podman` | Rootless containers for development and workloads, the natural complement to an image-based host. |

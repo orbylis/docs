@@ -1,6 +1,6 @@
 # ADR 0003: Epiphany as the sole preinstalled browser
 
-- Status: Accepted. Delivery amended by [ADR 0005](0005-default-flatpak-remotes.md): Epiphany is now a Flatpak from the Oculus remote, not an RPM.
+- Status: Accepted. Delivery amended by [ADR 0005](0005-default-flatpak-remotes.md): Epiphany is now a Flatpak from the Orbylis remote, not an RPM.
 
 ## Context
 The base image should ship one capable browser without bundling Firefox or Chromium. Users also expect web apps and common media to work.

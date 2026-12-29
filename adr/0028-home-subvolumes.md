@@ -15,9 +15,9 @@ system inside a large image, which read as "low disk space". Sizing images at al
 
 On an encrypted system disk, a home is a systemd-homed `subvolume`. Homes stay LUKS where the disk is not encrypted.
 
-- **New accounts:** Initial Setup asks for `subvolume`; `oculus-home-default-storage` sets homed's default the same way.
+- **New accounts:** Initial Setup asks for `subvolume`; `orbylis-home-default-storage` sets homed's default the same way.
 - **Existing homes** are moved in place at their next sign-in at the login screen, with a progress screen
-  (`pam_oculus_home_migrate`, `oculus-home-migrate`). Files are copied in batches and removed from the image as they
+  (`pam_orbylis_home_migrate`, `orbylis-home-migrate`). Files are copied in batches and removed from the image as they
   go, so little extra space is needed. A journal resumes after a power cut; a half-moved home cannot be signed into.
   The account keeps its UID, password, groups and recovery key (`homectl unregister` and `adopt`).
 - It waits for mains power and 2 GiB free, and says so; the person can sign in without migrating until it starts.
@@ -30,7 +30,7 @@ On an encrypted system disk, a home is a systemd-homed `subvolume`. Homes stay L
   `parent-<name>` account, typed at the computer; this signs nobody in. There the recovery key is shown only after the
   parent's password, and only a parent can dismiss the offer for good.
 - **Recovery keys** are 20 English words from the EFF long list (258 bits), marked with a LUKS token
-  `oculus-recovery`. Existing letter keys can be exchanged (login screen once, or Disks). The old key is removed only
+  `orbylis-recovery`. Existing letter keys can be exchanged (login screen once, or Disks). The old key is removed only
   after the new one has been typed back and tested.
 - **Self-encrypting drives** are preferred for new installs, falling back to software encryption if the drive refuses.
   Existing system volumes cannot be switched in place. The drive's admin password is the recovery key (or the

@@ -9,13 +9,13 @@ the same problem ADR 0009 solves for Claude. FlatPark already packages the IDE (
 Flathub has no package).
 
 ## Decision
-- Ship it from the Oculus Flatpak remote, built on `com.oculusdesktop.Platform` and downstream of FlatPark's manifest, with an
+- Ship it from the Orbylis Flatpak remote, built on `org.orbylis.Platform` and downstream of FlatPark's manifest, with an
   overlay and a one-line launcher patch. The proprietary app stays extra data, downloaded on the user's machine.
 - **Run the terminal and `git` on the host by default**, with the helper of ADR 0009: the launcher evals
-  `oculus-host-exec setup antigravity`, which exports `SHELL` as `oculus-host-bash` (or `-zsh`); `/app/bin/git` is a shim to the host's.
+  `orbylis-host-exec setup antigravity`, which exports `SHELL` as `orbylis-host-bash` (or `-zsh`); `/app/bin/git` is a shim to the host's.
   Unlike Claude, no `CLAUDE_CODE_SHELL` is set. This needs `--talk-name=org.freedesktop.Flatpak`, so **the sandbox is not a security
   boundary for this app**.
-- No Cowork overrides (`--device=all`, `host-os:ro`). Opt-outs: revoke the portal permission or set `OCULUS_HOST_EXEC=0`.
+- No Cowork overrides (`--device=all`, `host-os:ro`). Opt-outs: revoke the portal permission or set `ORBYLIS_HOST_EXEC=0`.
 - Not preinstalled.
 
 ## Consequences

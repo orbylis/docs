@@ -8,24 +8,24 @@ Some apps need work done outside their sandbox: Strata needs btrfs snapshots, wh
 service in the OS image ties it to image releases and puts it on every computer. Flatpak has no way to ship a service.
 
 ## Decision
-An Oculus extension, in three places.
+An Orbylis extension, in three places.
 
 **The app ships data and programs**, never units, D-Bus policy or polkit XML:
-`/app/share/oculus-service/{policy.ini,files.sha256,files.sig}` and the programs the policy names.
+`/app/share/orbylis-service/{policy.ini,files.sha256,files.sig}` and the programs the policy names.
 
-**A generic host component** (`oculus-app-services`, in the image) verifies the signature and hashes, copies the files
+**A generic host component** (`orbylis-app-services`, in the image) verifies the signature and hashes, copies the files
 out of the app, and generates everything from fixed templates: user or system services (persistent, D-Bus, socket or
 timer activated), one polkit action per policy, and the D-Bus filtering between them.
 
-- The app reaches only its own services (`com.oculusdesktop.Services.<app-id>.<service>`) and, for timers,
-  `com.oculusdesktop.AppSchedules`. Services reach only the executor and the names their policy lists.
+- The app reaches only its own services (`org.orbylis.Services.<app-id>.<service>`) and, for timers,
+  `org.orbylis.AppSchedules`. Services reach only the executor and the names their policy lists.
 - Actions are commands the image offers or the app's own helpers, run in a transient unit with only the listed
   capabilities and folders (see the 2026-12-20 containment amendment). Parameters are typed and filled by the
   executor.
 
-**Only the Oculus remote.** A policy is honoured only for an app deployed from the remote named `oculus` at
-`oci+https://flatpakrepo.oculusdesktop.com`, and signed with the Oculus service key. `flatpak-remote` signs only apps
-marked `host_service`: Oculus's own apps and third parties' direct submissions, not AppCenter rebuilds.
+**Only the Orbylis remote.** A policy is honoured only for an app deployed from the remote named `orbylis` at
+`oci+https://flatpak.orbylis.org`, and signed with the Orbylis service key. `flatpak-remote` signs only apps
+marked `host_service`: Orbylis's own apps and third parties' direct submissions, not AppCenter rebuilds.
 A third party's policy and service programs are reviewed, and signed only while they match the hash recorded then
 (`reviewed_services`); a change waits for review.
 
@@ -62,7 +62,7 @@ Software, and the app's services don't start for them until they do.
 `[Manifest] App=` (must be the app's own ID), `[Service x]` (`Type`, `Activation`, `Exec`, `Home`, `Network`, `Talk`,
 `SystemTalk`, `Policies`, and `ScheduleAuth` for a system service on a timer), `[Timer x.y]` (`OnCalendar`, `Cron`, `AfterStart`, `Persistent`, `Enabled`, `UserEditable`),
 `[Policy x]` (`Name` and `Description`, both translatable, `Capabilities`, `Persist`, `Auth`, `Actions`), `[Action x]`
-(`Command` or `Helper`+`Arguments`, `Capabilities`, `Write`, `Read`, `Then`, `HostMounts`, `As`, `When`). `oculus-app-services/tests/example-policy.ini` uses all of it.
+(`Command` or `Helper`+`Arguments`, `Capabilities`, `Write`, `Read`, `Then`, `HostMounts`, `As`, `When`). `orbylis-app-services/tests/example-policy.ini` uses all of it.
 
 ## Consequences
 - A signed helper with `CAP_SYS_ADMIN` or host mounts is effectively root. The limits reduce accidents; they do not
@@ -70,7 +70,7 @@ Software, and the app's services don't start for them until they do.
 - Third parties may ship services, and each change to their policy or programs costs a review. The review must also
   find programs that run code outside the signed files; nothing enforces that.
 - An app with any machine access has to be installed for everyone.
-- Apps using it work only on Oculus Desktop.
+- Apps using it work only on Orbylis Desktop.
 
 ## Amendment (2026-12-20): contained actions and host steps
 A signed root helper could reach systemd and have an unrestricted unit started for it, so what was approved did not
@@ -94,7 +94,7 @@ image ships and the host runs.
 **The image says what may be asked for.** `Command=` and `Then=` name commands in `commands.d`; `Write=` and `Read=`
 reach only `{store}`, `{caller.home}` and paths in `writable.d` or `readable.d`; `Talk=` and `SystemTalk=` only names in
 `talk.d`, never another app's services. Each entry can be limited to one app. All are under
-`/usr/share/oculus-app-services/`.
+`/usr/share/orbylis-app-services/`.
 
 **A policy is a named grant.** `Name=`, `Description=` and `Capabilities=` are shown at the password prompt, with our
 own words for each capability. `CAP_SYS_ADMIN`, `CAP_SETUID`, `CAP_SETGID` or `HostMounts=` always need an
@@ -144,11 +144,11 @@ the image.
 - Both are personal grants: each person allows them as part of approving the app (a supervised account needs a parent), is shown them in Software and in
   a parent's request, and can take them back without a password (Software, Security & Privacy). A parent or administrator can turn one off for an account
   in Parental Controls, and the person cannot turn it back on.
-- The app talks to `com.oculusdesktop.AppFeatures` itself (signing allows `talk`, only with one of the two declared): a name of the same daemon
-  with `IdentifyCaller` and `VerifyUser` and nothing else. Flatpak keeps giving no sandbox `com.oculusdesktop.AppServices`, so no patch changes.
+- The app talks to `org.orbylis.AppFeatures` itself (signing allows `talk`, only with one of the two declared): a name of the same daemon
+  with `IdentifyCaller` and `VerifyUser` and nothing else. Flatpak keeps giving no sandbox `org.orbylis.AppServices`, so no patch changes.
 - `IdentifyCaller` takes a pidfd and names an installed app of the system installation by its sandbox, or a program of the read-only image by its path,
   never a shell or an interpreter. Anything else is nobody.
-- `VerifyUser` checks one generic action, `com.oculusdesktop.appservices.verify-user` (`auth_self`, never kept), with a message naming the app.
-- `oculus-app-access provides` lists `feature identify-callers` and `feature verify-user`, so signing and the pre-upgrade check hold apps against releases.
+- `VerifyUser` checks one generic action, `org.orbylis.appservices.verify-user` (`auth_self`, never kept), with a message naming the app.
+- `orbylis-app-access provides` lists `feature identify-callers` and `feature verify-user`, so signing and the pre-upgrade check hold apps against releases.
 
 The limit above applies: a program the person runs outside a sandbox can start an installed app with arguments of its own, and so act as that app.

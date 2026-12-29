@@ -1,4 +1,4 @@
-# ADR 0040: Oculus Web, from Epiphany
+# ADR 0040: Orbylis Web, from Epiphany
 
 ## Status
 Proposed.
@@ -12,12 +12,12 @@ extensions 5,600, tests 5,400.
 
 What the toolkit looks like, checked in the tree: Epiphany uses libadwaita for dialogs, preferences, tabs, toasts and
 navigation (about 90 C files, and only 2 UI files). **Granite 9 does not replace libadwaita.** It does not depend on it:
-it carries the elementary stylesheet, including styles for the libadwaita widgets (`oculus-granite/lib/Styles/Adw`), plus
+it carries the elementary stylesheet, including styles for the libadwaita widgets (`orbylis-granite/lib/Styles/Adw`), plus
 its own widgets and helpers. Quill, Cellmere, Lectern, Marquee and the other Granite 9 apps already use both together.
 
 ## Decision
-- **Oculus Web rolls with upstream.** New repository `oculus-desktop/oculus-web`, tracking upstream Epiphany main the way
-  `oculus-code` tracks its base. A daily job merges upstream into our repository, builds and opens an issue when the merge
+- **Orbylis Web rolls with upstream.** New repository `orbylis/orbylis-web`, tracking upstream Epiphany main the way
+  `orbylis-code` tracks its base. A daily job merges upstream into our repository, builds and opens an issue when the merge
   conflicts or the build breaks. Changes are not sent upstream. The elementary browser patches (`flatpak-remote/apps/apps.yml`) are carried in
   our repository.
 - **Toolkit: Granite 9, with libadwaita only where Granite has nothing that fits.** Granite's own components come
@@ -32,7 +32,7 @@ its own widgets and helpers. Quill, Cellmere, Lectern, Marquee and the other Gra
   startup and the dependency in `meson.build`, which gives the elementary look to everything before any widget moves.
 - **Vala.** The code is moved to Vala, as our other applications are (ADR 0041). New code is Vala from the first day.
   Existing C is ported in stages, each of which builds and runs:
-  1. The new repository, the rename (`com.oculusdesktop.web`, with the data migration) and Granite styling, all in the existing C.
+  1. The new repository, the rename (`org.orbylis.web`, with the data migration) and Granite styling, all in the existing C.
      This is a complete, releasable browser.
   2. New features in Vala, mixed into the C program through a small VAPI: the Ask sidebar built on Marble, the data
      migration, and Granite initialisation.
@@ -44,7 +44,7 @@ its own widgets and helpers. Quill, Cellmere, Lectern, Marquee and the other Gra
   them by hand. Porting is done leaf files first, and a file is ported when we change it anyway, so the number of
   hand-ported upstream changes stays small. This cost is the reason for stages and for the review after stage 2: stages 3
   and 4 are 100,000 lines and have to be judged against the burden of hand-porting every upstream change to those files.
-- **App ID `com.oculusdesktop.web`, with a data migration from `org.gnome.Epiphany`** as set out in the plan for ADR 0041:
+- **App ID `org.orbylis.web`, with a data migration from `org.gnome.Epiphany`** as set out in the plan for ADR 0041:
   profiles, history, bookmarks, passwords, cookies, extensions, settings, installed web apps, the default-browser setting
   and the dock pin. The data is copied, never moved, so the old app keeps working. The one
   exception is page previews, deleted from the old folder once copied, so that clearing browsing data leaves none behind. `superseded.yml` moves Flatpak users
@@ -58,17 +58,17 @@ its own widgets and helpers. Quill, Cellmere, Lectern, Marquee and the other Gra
 - The first release is much smaller than a toolkit port: Epiphany with our app ID, migration and look.
 - A full Vala port is large and conflicts with following upstream. The staging above lets us stop after any stage with a
   working browser, and stage 3 is decided after stage 2 is in use.
-- Marble 9 and the Platform runtime must be rebuilt with Marble before Oculus Web can build against it.
+- Marble 9 and the Platform runtime must be rebuilt with Marble before Orbylis Web can build against it.
 
-## Amendment, 2026-12-24: the port is finished, and Oculus Web no longer merges upstream
+## Amendment, 2026-12-24: the port is finished, and Orbylis Web no longer merges upstream
 The whole application was ported to Vala in one effort instead of stopping after stage 2. This replaces the merge
 policy above:
 
-- **No upstream merges.** The daily merge job is not used. `scripts/upstream-review.sh` in `oculus-web` lists the
+- **No upstream merges.** The daily merge job is not used. `scripts/upstream-review.sh` in `orbylis-web` lists the
   GNOME Web commits since the last reviewed one; the maintainer ports what matters, security fixes first. WebKit
   security fixes still arrive with the Platform runtime. The port started from upstream commit `09e0d0267`.
 - **Firefox Sync and WebExtensions are removed**, not ported. Saved passwords, which lived in the sync code, stay.
-- The program, its data folders, settings schemas and D-Bus names are all `oculus-web` / `com.oculusdesktop.web`, and
+- The program, its data folders, settings schemas and D-Bus names are all `orbylis-web` / `org.orbylis.web`, and
   the version follows the Platform (27.0).
 - `third-party/` (gvdb, highlight.js, Readability) stays as vendored.
 

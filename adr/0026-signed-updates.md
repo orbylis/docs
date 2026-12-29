@@ -11,7 +11,7 @@ keyless certificate only by email address, and a GitHub Actions identity is a wo
 - CI adds a second signature with our own key pair, in cosign 2.x's format (containers cannot read 3.x bundles).
   Keyless signing stays for people who verify by hand.
 - A build gets the tags users follow (`latest`, the release stream) only after it is signed and verified.
-- The image ships `/etc/containers/policy.json`: `default: reject`, `ghcr.io/oculus-desktop/os-image` only with a
+- The image ships `/etc/containers/policy.json`: `default: reject`, `ghcr.io/orbylis/os-image` only with a
   signature from the primary or the backup key, everything else as open as before.
 - The installer passes `--enforce-container-sigpolicy`. The policy is applied even without it, so systems already
   installed and the QCOW2 image need no migration and no flag.
@@ -24,7 +24,7 @@ keyless certificate only by email address, and a GitHub Actions identity is a wo
 
 ## Consequences
 - A signing mistake stops installed systems updating, and no update can fix it. Recovery, as root: in
-  `/etc/containers/policy.json`, set the `ghcr.io/oculus-desktop/os-image` entry to
+  `/etc/containers/policy.json`, set the `ghcr.io/orbylis/os-image` entry to
   `[{"type": "insecureAcceptAnything"}]`, run `bootc upgrade`, then restore the file.
 - Unsigned images are refused, including `:dev` dry runs and builds older than step 1.
 - A stolen CI secret can sign images. Rotate by signing with the backup key and shipping new public keys.

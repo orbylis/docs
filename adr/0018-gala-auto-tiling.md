@@ -3,9 +3,9 @@
 - Status: Accepted
 
 ## Context
-Oculus's Gala (the Pantheon compositor, a Mutter plugin) has half-screen tiling only: `toggle-tiled-left/right` and the drag
+Orbylis's Gala (the Pantheon compositor, a Mutter plugin) has half-screen tiling only: `toggle-tiled-left/right` and the drag
 preview. It has no tiling mode that places windows automatically, no stacked tab groups and no directional focus. Pop!_OS
-(Pop Shell) and COSMIC both treat auto-tiling as a headline feature, and it is the largest gap between Oculus and them.
+(Pop Shell) and COSMIC both treat auto-tiling as a headline feature, and it is the largest gap between Orbylis and them.
 
 Facts about Gala that shape the design:
 - Mutter exposes what is needed: window added/removed and monitor enter/leave signals, `workareas_changed`,
@@ -102,8 +102,8 @@ first choice for flipping a split, `Super+O`, is gnome-settings-daemon's rotatio
 5. Mouse: drag to swap or split with preview, edge-drag resize, animation polish, active-window hint.
 
 ## Implementation status
-All six phases are implemented in `oculus-gala` (with the UI parts in `oculus-quick-settings`, `oculus-settings-desktop` and
-`oculus-shortcut-overlay`) and covered by headless tests, including a test with two virtual monitors (a layout per monitor,
+All six phases are implemented in `orbylis-gala` (with the UI parts in `orbylis-quick-settings`, `orbylis-settings-desktop` and
+`orbylis-shortcut-overlay`) and covered by headless tests, including a test with two virtual monitors (a layout per monitor,
 focus and move across them). None of it has run in a live session yet, and dragging a window across monitors with the
 mouse is untested.
 

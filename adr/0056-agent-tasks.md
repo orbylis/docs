@@ -4,16 +4,16 @@
 Accepted (2026-12-28).
 
 ## Context
-A sandboxed app could ask for an agent only by opening an `oculus-agent://` link, which shows a terminal and waits for
+A sandboxed app could ask for an agent only by opening an `orbylis-agent://` link, which shows a terminal and waits for
 the person (ADR 0041). An app that wants work done while the person does something else, such as a first pass over a
 pull request in Lookout, had no way to ask for it. Running the agent itself would need the app to start host programs.
 
 ## Decision
-- **`oculus-agent` offers `com.oculusdesktop.AgentTasks` on the session bus.** An app hands over a title, a prompt and a
+- **`orbylis-agent` offers `org.orbylis.AgentTasks` on the session bus.** An app hands over a title, a prompt and a
   folder (as a file descriptor), and gets back the agent's answer and the files it left in `/out`. The service knows
   nothing about what the work is: anything about code, reviews or documents stays in the app.
 - **It is plain D-Bus.** No App Services feature, portal, policy file or signing. A Flatpak needs only
-  `--talk-name=com.oculusdesktop.AgentTasks`.
+  `--talk-name=org.orbylis.AgentTasks`.
 - **The person is asked first**, in the service's own dialog naming the app: allow this time, always, or not at all.
   AI Settings lists the apps always allowed, each with Remove. Supervised accounts and accounts with AI off are refused.
 - **The service only takes sandboxed callers**, told apart by their `.flatpak-info` (ADR 0016).
@@ -27,7 +27,7 @@ pull request in Lookout, had no way to ask for it. Running the agent itself woul
 - **Limits**: two tasks at once, 30 minutes, half of memory, 4096 processes. Each running task is listed in the panel's
   agents indicator with a stop button.
 - **Claude Code, Codex and Antigravity** can take tasks. An agent can when its `agents.json` entry has a `task` block.
-- **The model is a choice, per agent.** `oculus-agent` keeps it in the `models` setting (`cloud:ID`, `local:ID`, or
+- **The model is a choice, per agent.** `orbylis-agent` keeps it in the `models` setting (`cloud:ID`, `local:ID`, or
   nothing for the agent's own), which AI Settings and the panel change. `ListModels` and the `model` option let an app
   choose for one task. Lists come from the agents themselves and the model service, not from a table of ours.
 - **A task with a local model gets no sign-in.** Claude Code and Codex can run one. The sandbox reaches the model
