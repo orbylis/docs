@@ -4,7 +4,7 @@ Date: 2026-12-30
 
 ## Status
 
-Accepted. Built and run in a VM; the splash image is not published.
+Accepted. The splash image was published on 2026-12-30, and `oculus-desktop/os-image` builds no other image since.
 
 ## Context
 
@@ -32,8 +32,8 @@ like initial setup, that says "Oculus Desktop is now Orbylis Desktop", downloads
 
 1. Refuse to start without enough free space, or while a disk is being encrypted.
 2. If offline, show a network picker.
-3. Pin the Oculus deployment, so that rolling back after two switches does not land on the splash image, and check
-   that `/boot` has room for Orbylis's kernel.
+3. Pin the Oculus deployment, so that rolling back after two switches does not land on the splash image, when
+   `/boot` has room for Orbylis's kernel beside it. When it does not, leave it unpinned (see `/boot`).
 4. Add the `orbylis` remote (`https://flatpak.orbylis.org/27.0/`).
 5. With one progress bar, download the OS (`ghcr.io/orbylis/os-image:27.0`, never `latest`, signature enforced) and,
    without installing, the replacement for every ref installed from the `oculus` remote: apps, runtimes, extensions.
@@ -49,7 +49,8 @@ With the same progress splash, and from what was downloaded, so without a networ
 - Install the replacements: `com.oculusdesktop.*` apps as `org.orbylis.*`, others under their own ID from the new
   remote. Carry over system-wide permissions, masks and pins.
 - After the first successful sign-in, release the pin on Oculus, then remove the old apps and the old remote. Until then the old copies are hidden from
-  the app menu. An app without a replacement stays, without updates, and the person is told. Other remotes are not
+  the app menu. GNOME Web from the old remote becomes Web, which imports its profile; the dock icon and default
+  browser follow. An app without a replacement stays, without updates, and the person is told. Other remotes are not
   touched.
 
 ### Each person's first sign-in, in the greeter
@@ -69,9 +70,15 @@ This takes the place of the per-user systemd service in `orbylis-migrate`.
 ## `/boot`
 
 The installer makes `/boot` 1 GiB, and each kernel with its initramfs takes about 374 MB, so it holds two, not three.
-Deployments with identical ones share them. So the splash image takes Oculus's unchanged, and the pin on Oculus is
-released after the first sign-in: kept longer, it would stop every later update. Going back to Oculus is offered until
-then, and until the next updates replace it.
+Deployments with identical ones share them, so the splash image takes its base Oculus image's unchanged.
+
+A computer whose last Oculus build is that base keeps it pinned until the first sign-in: going back is offered until
+then. Any other computer's last Oculus has its own kernel files, so the splash and it already fill `/boot`. There it is
+not pinned: `ostree` removes its kernel as Orbylis is installed, and that computer cannot go back to Oculus after
+upgrading. It can still go back before pressing Upgrade. A pin a person made is never removed; the upgrade refuses.
+
+The first published splash (2026-12-30) did not do this and stopped such computers with "Not Enough Room to Start Up".
+It was taken back within half an hour and published again with the fix.
 
 ## Consequences
 
@@ -81,8 +88,13 @@ then, and until the next updates replace it.
   image.
 - The splash image is permanent: its driver and kernel stay as published.
 
-## Still to do
+## Publishing
 
-- The publishing workflow for the splash image, and publishing it (needs approval).
-- Not yet tried: real Wi-Fi, a real TPM, NVIDIA hardware, an encrypted disk, Secure Boot, real signing keys, going back
-  after reaching Orbylis, and a last run from Oculus with the final fixes.
+The workflow is on the `orbylis-upgrade-splash` branch of `oculus-desktop/os-image` and runs by hand only. It publishes
+only with `publish=true`, and refuses until the Orbylis image has what finishes the upgrade and `main` no longer builds
+by itself. `restore=<digest>` moves `latest` and `27.0` back to an earlier desktop image.
+
+## Not yet tried
+
+Real Wi-Fi, a real TPM, NVIDIA hardware, an encrypted disk, Secure Boot, the splash offered by Oculus's own updater, and
+going back after reaching Orbylis.
