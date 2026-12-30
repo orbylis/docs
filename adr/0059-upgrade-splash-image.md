@@ -4,7 +4,7 @@ Date: 2026-12-30
 
 ## Status
 
-Accepted. Not yet built.
+Accepted. Built and run in a VM; the splash image is not published.
 
 ## Context
 
@@ -18,9 +18,10 @@ like initial setup, that says "Oculus Desktop is now Orbylis Desktop", downloads
 
 ### The splash image
 
-- **Has:** the Fedora base and kernel, disk unlocking and the boot splash, SELinux, Wi-Fi with firmware, the NVIDIA
-  display driver (kernel modules, display libraries, firmware and SELinux policy; no CUDA), Flatpak, the signing setup
-  for Orbylis, and one small app.
+- **Has:** the Fedora base, Oculus Desktop's own kernel and initramfs (see below), disk unlocking and the boot splash,
+  SELinux, Wi-Fi with firmware, the NVIDIA display driver (kernel modules, display libraries, firmware and SELinux
+  policy; the CUDA libraries stay, because the display libraries need them; the CUDA tools do not), Flatpak, the signing
+  setup for Orbylis, and one small app.
 - **Leaves out:** the desktop, apps, codecs, AI.
 - It is built from the old `os-image` repository and signed with the old key.
 - It keeps Oculus's default `/etc` files, so that passing through it does not turn back on a service a person turned off.
@@ -31,7 +32,8 @@ like initial setup, that says "Oculus Desktop is now Orbylis Desktop", downloads
 
 1. Refuse to start without enough free space, or while a disk is being encrypted.
 2. If offline, show a network picker.
-3. Pin the Oculus deployment, so that rolling back after two switches does not land on the splash image.
+3. Pin the Oculus deployment, so that rolling back after two switches does not land on the splash image, and check
+   that `/boot` has room for Orbylis's kernel.
 4. Add the `orbylis` remote (`https://flatpak.orbylis.org/27.0/`).
 5. With one progress bar, download the OS (`ghcr.io/orbylis/os-image:27.0`, never `latest`, signature enforced) and,
    without installing, the replacement for every ref installed from the `oculus` remote: apps, runtimes, extensions.
@@ -46,7 +48,7 @@ With the same progress splash, and from what was downloaded, so without a networ
 - Rename system accounts, folders, settings and units.
 - Install the replacements: `com.oculusdesktop.*` apps as `org.orbylis.*`, others under their own ID from the new
   remote. Carry over system-wide permissions, masks and pins.
-- After the first successful sign-in, remove the old apps and the old remote. Until then the old copies are hidden from
+- After the first successful sign-in, release the pin on Oculus, then remove the old apps and the old remote. Until then the old copies are hidden from
   the app menu. An app without a replacement stays, without updates, and the person is told. Other remotes are not
   touched.
 
@@ -64,6 +66,13 @@ that person while the greeter shows progress. The desktop starts when it is done
 
 This takes the place of the per-user systemd service in `orbylis-migrate`.
 
+## `/boot`
+
+The installer makes `/boot` 1 GiB, and each kernel with its initramfs takes about 374 MB, so it holds two, not three.
+Deployments with identical ones share them. So the splash image takes Oculus's unchanged, and the pin on Oculus is
+released after the first sign-in: kept longer, it would stop every later update. Going back to Oculus is offered until
+then, and until the next updates replace it.
+
 ## Consequences
 
 - An extra download and restart, and the PC cannot be used while Orbylis downloads.
@@ -74,10 +83,6 @@ This takes the place of the per-user systemd service in `orbylis-migrate`.
 
 ## Still to do
 
-- Give `orbylis-migrate` a repository and add it to the Orbylis image. It has only run on made-up folders.
-- The splash app and image; the old `os-image` build (broken since 2026-12-29 by Universal Blue's xpadneo packages).
-- Moving every installed app, including hiding and later removing the old ones.
-- The PAM module, its service and the greeter progress.
-- A VM test of the whole path with a homed account, a TPM, offline and interrupted runs, and going back; real NVIDIA
-  hardware. To be confirmed there: the service can read the sealed keyring key outside a session, and the display
-  packages install without CUDA.
+- The publishing workflow for the splash image, and publishing it (needs approval).
+- Not yet tried: real Wi-Fi, a real TPM, NVIDIA hardware, an encrypted disk, Secure Boot, real signing keys, going back
+  after reaching Orbylis, and a last run from Oculus with the final fixes.
