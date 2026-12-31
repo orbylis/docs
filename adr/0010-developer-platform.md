@@ -11,7 +11,8 @@ or Docker-compatible rootless container story, so those parts are designed here.
 ## Decision
 - **Packages (tier 1, Fedora):** git, git-lfs, gh, git-delta, difftastic, git-credential-oo7, gcr, mkcert, nss-tools, podman-docker,
   podman-compose, everyday CLI tools (ripgrep, fd, bat, eza, fzf, zoxide, tmux, direnv, yq, btop, just), FIDO/smartcard support
-  (libfido2, pcsc-lite, yubikey-manager), android-tools and the cloud CLIs awscli2 and azure-cli. AWS's `session-manager-plugin`
+  (libfido2, pcsc-lite, yubikey-manager), and android-tools. The cloud CLIs `aws` and `az` are not in the image:
+  mise installs them on first use (for `az` the shell sets up `uv` first, which mise needs for it). AWS's `session-manager-plugin`
   (needed for `aws ssm start-session`; not in Fedora) is AWS's own RPM in tier 2, at a pinned version and checksum. `rootfs/etc/gitconfig` sets helpers only: oo7 credential helper (stores tokens), Git Credential Manager for
   `dev.azure.com` (in place of oo7 there; its tokens are kept in the keyring too), delta pager, `git dft` for difftastic.
   No identity or branch policy.
