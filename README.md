@@ -35,6 +35,7 @@ Architecture Decision Records (ADRs), design specs and user/developer documentat
 | [ADR 0055](adr/0055-files-gtk4-shared-controls.md) | Files on GTK 4, and the file and navigation controls apps share in Marble |
 | [ADR 0056](adr/0056-agent-tasks.md) | Apps can give an agent a task in the background |
 | [ADR 0057](adr/0057-granite-9-default.md) | Granite 9 is the default, and specs live with their source |
+| [ADR 0063](adr/0063-google-photos.md) | Google Photos: a second, optional Google sign-in, and permissions apps can see and ask for |
 | [Release pipeline](release-pipeline.md) | Dispatch chain from component repositories to the installer ISO and the website |
 
 ## Writing an ADR
