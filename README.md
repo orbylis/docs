@@ -37,6 +37,7 @@ Architecture Decision Records (ADRs), design specs and user/developer documentat
 | [ADR 0057](adr/0057-granite-9-default.md) | Granite 9 is the default, and specs live with their source |
 | [ADR 0063](adr/0063-google-photos.md) | Google Photos: a second, optional Google sign-in, and permissions apps can see and ask for |
 | [ADR 0064](adr/0064-assistant-tools.md) | Apps offer the assistant tools over D-Bus (`org.orbylis.AssistantTools1`), with consent on first use |
+| [ADR 0065](adr/0065-release-branches-and-pipeline-keys.md) | Release branches, end of life, and who may publish |
 | [Release pipeline](release-pipeline.md) | Dispatch chain from component repositories to the installer ISO and the website |
 
 ## Writing an ADR
