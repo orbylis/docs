@@ -10,10 +10,10 @@ Every dictionary is open: ignore keys you do not know.
 
 ## Being found
 
-1. In your `.desktop` file, add:
+1. In your `.desktop` file, add (with no semicolon at the end, which `desktop-file-validate` rejects):
 
    ```ini
-   Implements=org.orbylis.AssistantTools1;
+   Implements=org.orbylis.AssistantTools1
    ```
 
 2. Install a D-Bus service file named after your app ID, so a call can start your app without a window:
